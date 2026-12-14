@@ -18,11 +18,15 @@
 
 ---
 
-## Abstract
+## Try the walkthrough
 
-Structured labels for knee MRI studies are expensive and scarce: the RSNA Knee Abnormality Detection dataset contains 4,407 training studies but only 58 with complete expert binary labels. **KneeWS** addresses this supervision gap by deriving soft training targets from multilingual free-text radiology reports using rule-based natural language processing, then calibrating those noisy labels against the small gold-standard set using hierarchical empirical-Bayes shrinkage. The approach avoids the base-rate collapse failure mode common in naive soft-label schemes and improves multi-label multi-class Kaggle public AUC from 0.613 (rule-only baseline) to **0.664** without additional labeled data. The system predicts 12 knee abnormalities simultaneously across three MRI planes using a 2.5D EfficientNet-B0 backbone.
+Only 58 of the 4,407 training studies had complete expert labels. Our team used multilingual radiology reports to estimate labels for the remaining studies. The key question was how to handle a report that never mentions a particular finding.
 
----
+1. Download the [walkthrough HTML](prototypes/walkthrough/kneews_walkthrough.html) using GitHub's **Download raw file** button and open it in a browser.
+2. Follow a synthetic report through label assignment. Compare a finding the report rules out with one the report leaves unmentioned.
+3. Switch the supervision setting and compare the targets. The [dashboard](prototypes/dashboard/kneews_primary.html) shows the same workflow in more detail.
+
+The demo uses synthetic examples and runs offline. It illustrates the method without running a trained model. For the experiment itself, see the [V03 notebook](notebooks/v03-rsna-knee-2p5d-baseline.ipynb).
 
 ## Key Results
 
@@ -33,7 +37,7 @@ Structured labels for knee MRI studies are expensive and scarce: the RSNA Knee A
 | **V03** | **EfficientNet-B0** | **Hierarchical pooled state priors** | **0.664** | **0.632** |
 | V04 *(in progress)* | DINOv2-S ViT-S/14 | V03 labels + laterality norm + attention pool | — | — |
 
-> V03 achieved a **+8.3% relative improvement** over the V01 baseline. The leading public DINOv2 solution scores 0.809 (pilkwang baseline); V04 targets this architecture.
+> V03 gained 0.051 public AUC over V01. The 0.632 out-of-fold score comes from just 58 expert-labeled studies. Clinical performance remains untested.
 
 ---
 
@@ -135,7 +139,7 @@ The interactive HTML prototypes are self-contained — no server or internet con
 # Option A: Open directly in browser
 open prototypes/walkthrough/kneews_walkthrough.html
 
-# Option B: Use the local server (supports all 4 prototypes simultaneously)
+# Option B: Use the local server (serves all four files on all network interfaces, use only on a trusted network)
 python scripts/serve_prototypes.py
 ```
 

@@ -18,6 +18,12 @@
 
 ---
 
+## Where the project lives
+
+KneeWS is our ongoing final-year project at FAST-NUCES. We now develop the application in [our team repository](https://github.com/hunzalasheikh1/kneews). Start there for the [MRI review interface](https://github.com/hunzalasheikh1/kneews/blob/main/web/app/page.tsx) and [research code](https://github.com/hunzalasheikh1/kneews/tree/main/backend/app/research).
+
+This repository preserves our earlier experiments, notebooks and offline prototypes. The scores below describe those experiments. They do not evaluate the current application.
+
 ## Try the walkthrough
 
 Only 58 of the 4,407 training studies had complete expert labels. Our team used multilingual radiology reports to estimate labels for the remaining studies. The key question was how to handle a report that never mentions a particular finding.
